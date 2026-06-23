@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vakwerk Wuustwezel — Ramen, zonnepanelen, dakgoten & rolluiken</title>
+<meta name="description" content="Professionele reiniging en onderhoud in regio Wuustwezel: ramen wassen, zonnepanelen reinigen, dakgoten en rolluiken. Vraag vrijblijvend een offerte aan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --moss:#3a4a2e;        /* diep mosgroen */
+    --moss-deep:#2a361f;
+    --olive:#6b7a4f;       /* olijf accent */
+    --clay:#c9743a;        /* terracotta/klei warm accent */
+    --sand:#f3eee2;        /* zandpapier achtergrond */
+    --sand-deep:#e9e1cf;
+    --cream:#faf7f0;
+    --ink:#23281c;
+    --ink-soft:#4a5240;
+    --line:#d8cfb8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Archivo',system-ui,sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-0.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-family:'Archivo';font-size:.74rem;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--clay);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,238,226,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:'Fraunces';font-size:1.28rem;font-weight:600;color:var(--moss)}
+  .brand .mark{
+    width:34px;height:34px;border-radius:9px;background:var(--moss);
+    display:grid;place-items:center;flex-shrink:0;
+  }
+  .brand .mark svg{width:20px;height:20px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--moss)}
+  .nav-cta{
+    background:var(--moss);color:var(--cream);padding:11px 20px;border-radius:8px;
+    font-weight:600;font-size:.9rem;transition:background .2s,transform .2s;
+  }
+  .nav-cta:hover{background:var(--moss-deep);transform:translateY(-1px)}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:88px 0 96px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .hero h1{font-size:clamp(2.7rem,6vw,4.6rem);color:var(--moss-deep)}
+  .hero h1 em{font-style:italic;color:var(--clay)}
+  .hero .lead{font-size:1.18rem;color:var(--ink-soft);margin:26px 0 34px;max-width:30em}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary{
+    background:var(--clay);color:#fff;padding:15px 28px;border-radius:9px;
+    font-weight:600;font-size:1rem;transition:transform .2s,box-shadow .2s;
+    box-shadow:0 4px 18px rgba(201,116,58,.28);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(201,116,58,.36)}
+  .btn-ghost{
+    padding:15px 26px;border-radius:9px;font-weight:600;font-size:1rem;
+    border:1.5px solid var(--moss);color:var(--moss);transition:background .2s,color .2s;
+  }
+  .btn-ghost:hover{background:var(--moss);color:var(--cream)}
+  .hero-trust{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap}
+  .hero-trust div{font-size:.86rem;color:var(--ink-soft)}
+  .hero-trust strong{display:block;font-family:'Fraunces';font-size:1.7rem;color:var(--moss);font-weight:600;line-height:1}
+
+  /* Hero visueel: illustratieve "raam" tegel */
+  .hero-art{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;
+    box-shadow:0 30px 60px -22px rgba(42,54,31,.5);border:1px solid var(--line)}
+  .hero-art .pane{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:8px;background:var(--moss-deep)}
+  .hero-art .glass{
+    border-radius:8px;
+    background:linear-gradient(135deg,#cfe3ea 0%,#a9cdd6 38%,#e8f1f0 60%,#bcd6db 100%);
+    position:relative;overflow:hidden;
+  }
+  .hero-art .glass::after{
+    content:"";position:absolute;top:-40%;left:-20%;width:55%;height:180%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:rotate(18deg);animation:shine 5.5s ease-in-out infinite;
+  }
+  .hero-art .glass:nth-child(2)::after{animation-delay:1.2s}
+  .hero-art .glass:nth-child(3)::after{animation-delay:2.4s}
+  .hero-art .glass:nth-child(4)::after{animation-delay:.6s}
+  @keyframes shine{0%,100%{left:-40%}45%,55%{left:120%}}
+  .hero-badge{
+    position:absolute;bottom:18px;left:18px;right:18px;background:rgba(250,247,240,.94);
+    border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:12px;
+    backdrop-filter:blur(4px);
+  }
+  .hero-badge .dot{width:10px;height:10px;border-radius:50%;background:var(--clay);flex-shrink:0}
+  .hero-badge span{font-size:.9rem;font-weight:500;color:var(--ink)}
+
+  /* ---------- Diensten ---------- */
+  section{padding:92px 0}
+  .sec-head{max-width:38em;margin-bottom:52px}
+  .sec-head h2{font-size:clamp(2rem,4vw,3rem);color:var(--moss-deep);margin-top:14px}
+  .sec-head p{color:var(--ink-soft);font-size:1.08rem;margin-top:14px}
+
+  .services{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .card{
+    background:var(--cream);border:1px solid var(--line);border-radius:16px;
+    padding:34px 32px;position:relative;transition:transform .25s,box-shadow .25s,border-color .25s;
+    overflow:hidden;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -20px rgba(42,54,31,.35);border-color:var(--olive)}
+  .card .num{font-family:'Fraunces';font-size:.85rem;color:var(--clay);font-weight:600}
+  .card .ic{
+    width:54px;height:54px;border-radius:12px;background:var(--moss);
+    display:grid;place-items:center;margin:18px 0 20px;
+  }
+  .card .ic svg{width:28px;height:28px;stroke:var(--cream)}
+  .card h3{font-size:1.5rem;color:var(--moss-deep)}
+  .card p{color:var(--ink-soft);margin-top:10px;font-size:.97rem}
+  .card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .card li{font-size:.8rem;background:var(--sand-deep);color:var(--ink-soft);padding:5px 11px;border-radius:20px}
+
+  /* ---------- Werkwijze ---------- */
+  .why{background:var(--moss-deep);color:var(--cream)}
+  .why .eyebrow{color:#e3b07f}
+  .why h2{color:var(--cream)}
+  .why .sec-head p{color:#cdd3c2}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+  .step{border-top:2px solid #586a45;padding-top:20px}
+  .step .n{font-family:'Fraunces';font-size:2.4rem;color:#e3b07f;font-weight:500;line-height:1}
+  .step h3{font-size:1.18rem;margin:12px 0 8px;color:var(--cream)}
+  .step p{font-size:.92rem;color:#c4ccb8}
+
+  /* ---------- Reviews ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .review{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:30px}
+  .stars{color:var(--clay);letter-spacing:2px;font-size:1.05rem}
+  .review p{margin:14px 0 18px;font-size:1rem;color:var(--ink)}
+  .review .who{font-weight:600;font-size:.92rem;color:var(--moss)}
+  .review .where{font-size:.82rem;color:var(--ink-soft)}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .contact-info h2{font-size:clamp(2rem,4vw,2.9rem);color:var(--moss-deep)}
+  .contact-info .lead{color:var(--ink-soft);font-size:1.1rem;margin:16px 0 32px}
+  .contact-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+  .contact-item .ci{width:44px;height:44px;border-radius:10px;background:var(--sand-deep);display:grid;place-items:center;flex-shrink:0}
+  .contact-item .ci svg{width:21px;height:21px;stroke:var(--moss)}
+  .contact-item .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);font-weight:600}
+  .contact-item .val{font-size:1.12rem;color:var(--ink);font-weight:500}
+  .contact-item a.val:hover{color:var(--clay)}
+
+  form{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:36px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:.85rem;font-weight:600;color:var(--ink-soft);margin-bottom:7px}
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:9px;
+    font-family:inherit;font-size:.96rem;background:var(--sand);color:var(--ink);transition:border-color .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--clay)}
+  .field textarea{resize:vertical;min-height:96px}
+  form button{
+    width:100%;background:var(--moss);color:var(--cream);border:0;padding:15px;border-radius:9px;
+    font-family:inherit;font-weight:600;font-size:1rem;cursor:pointer;transition:background .2s,transform .2s;
+  }
+  form button:hover{background:var(--moss-deep);transform:translateY(-1px)}
+  .form-note{font-size:.8rem;color:var(--ink-soft);text-align:center;margin-top:14px}
+  .form-ok{display:none;background:#e7eede;border:1px solid var(--olive);border-radius:10px;padding:14px;color:var(--moss-deep);font-size:.92rem;margin-bottom:18px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--moss-deep);color:#c4ccb8;padding:54px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid #455338}
+  .foot-brand{display:flex;align-items:center;gap:11px;font-family:'Fraunces';font-size:1.3rem;font-weight:600;color:var(--cream)}
+  .foot-brand .mark{width:32px;height:32px;border-radius:8px;background:var(--clay);display:grid;place-items:center}
+  .foot-brand .mark svg{width:18px;height:18px}
+  .foot-cols{display:flex;gap:54px;flex-wrap:wrap}
+  .foot-cols h4{color:var(--cream);font-family:'Archivo';font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+  .foot-cols a,.foot-cols p{display:block;font-size:.9rem;color:#bcc4ae;margin-bottom:8px}
+  .foot-cols a:hover{color:#e3b07f}
+  .foot-bottom{padding-top:24px;font-size:.82rem;color:#90997f;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:880px){
+    .hero-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
+    .hero-art{max-width:420px;margin:0 auto;width:100%}
+    .services,.reviews{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .menu-btn{display:block}
+    section{padding:64px 0}
+    .hero{padding:54px 0 64px}
+  }
+  @media(max-width:520px){
+    .steps{grid-template-columns:1fr}
+    .foot-top{flex-direction:column}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="#faf7f0" stroke-width="1.6"/><path d="M12 4v16M4 12h16" stroke="#faf7f0" stroke-width="1.6"/></svg>
+      </span>
+      Vakwerk Wuustwezel
+    </a>
+    <nav class="nav-links">
+      <a href="#diensten">Diensten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#reviews">Ervaringen</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Offerte aanvragen</a>
+    </nav>
+    <button class="menu-btn" onclick="document.querySelector('.nav-links').style.display = (document.querySelector('.nav-links').style.display==='flex'?'none':'flex')" aria-label="Menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3a4a2e" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<a id="top"></a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Reiniging & onderhoud — regio Wuustwezel</span>
+      <h1>Uw woning, <em>weer als nieuw.</em></h1>
+      <p class="lead">Van streeploze ramen tot propere dakgoten en zonnepanelen die weer maximaal renderen. Vakkundig werk in en rond Wuustwezel, met oog voor detail en afspraken die kloppen.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Vraag een vrijblijvende offerte</a>
+        <a href="#diensten" class="btn-ghost">Bekijk diensten</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>10+</strong>jaar ervaring</div>
+        <div><strong>100%</strong>verzekerd werk</div>
+        <div><strong>Vast</strong>aanspreekpunt</div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="pane">
+        <div class="glass"></div><div class="glass"></div>
+        <div class="glass"></div><div class="glass"></div>
+      </div>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>Streeploos gereinigd — gegarandeerd</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diensten">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Wat we doen</span>
+      <h2>Vier diensten, één vakman</h2>
+      <p>Alles voor het uitzicht en onderhoud van uw woning, netjes afgewerkt en betrouwbaar gepland.</p>
+    </div>
+    <div class="services">
+      <div class="card">
+        <span class="num">01</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg></div>
+        <h3>Ramen wassen</h3>
+        <p>Glashelder en streeploos resultaat, binnen en buiten. Ook moeilijk bereikbare ramen en veranda's.</p>
+        <ul><li>Binnen & buiten</li><li>Kozijnen mee gereinigd</li><li>Vast of op afroep</li></ul>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M7 6v12M11 6v12M15 6v12M3 12h18"/></svg></div>
+        <h3>Zonnepanelen reinigen</h3>
+        <p>Vuile panelen verliezen rendement. Een zachte, krasvrije reiniging haalt uw opbrengst terug op peil.</p>
+        <ul><li>Krasvrije techniek</li><li>Meer opbrengst</li><li>Veilig werken op hoogte</li></ul>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 8h18l-2 4H5L3 8zM5 12v6M19 12v6"/></svg></div>
+        <h3>Dakgoten reinigen</h3>
+        <p>Verstopte goten zorgen voor lekken en waterschade. Wij verwijderen blad en vuil en controleren de afvoer.</p>
+        <ul><li>Volledig leeggemaakt</li><li>Afvoer gecontroleerd</li><li>Netjes opgeruimd</li></ul>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h16M4 13h16M4 17h16"/></svg></div>
+        <h3>Rolluiken & gevel</h3>
+        <p>Reiniging van rolluiken en gevels, voor een verzorgde uitstraling en een langere levensduur van het materiaal.</p>
+        <ul><li>Rolluiken & screens</li><li>Gevelreiniging</li><li>Materiaalvriendelijk</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="werkwijze" class="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Werkwijze</span>
+      <h2>Helder van offerte tot oplevering</h2>
+      <p>Geen verrassingen achteraf. U weet vooraf wat er gebeurt, wanneer en tegen welke prijs.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Aanvraag</h3><p>U laat weten wat u nodig heeft via het formulier of telefonisch.</p></div>
+      <div class="step"><div class="n">2</div><h3>Offerte</h3><p>U ontvangt snel een duidelijke prijs, zonder verplichtingen.</p></div>
+      <div class="step"><div class="n">3</div><h3>Afspraak</h3><p>We plannen een moment dat voor u past, op een vast tijdstip.</p></div>
+      <div class="step"><div class="n">4</div><h3>Uitvoering</h3><p>Vakkundig uitgevoerd en netjes opgeleverd. Tevreden of we komen terug.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ervaringen</span>
+      <h2>Klanten uit de buurt</h2>
+      <p>Betrouwbaar werk spreekt zich rond in de regio.</p>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Ramen zijn perfect schoon en geen enkele streep te zien. Stipt op afspraak en heel vriendelijk."</p>
+        <div class="who">Familie Peeters</div><div class="where">Wuustwezel</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Dakgoten waren zwaar verstopt. Alles netjes leeggemaakt en opgeruimd. Aanrader voor de buurt."</p>
+        <div class="who">Koen V.</div><div class="where">Loenhout</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Onze zonnepanelen leveren weer meer op na de reiniging. Correcte prijs en vakkundig werk."</p>
+        <div class="who">Sarah D.</div><div class="where">Gooreind</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow">Contact</span>
+      <h2>Vraag uw offerte aan</h2>
+      <p class="lead">Vul het formulier in of bel gerust. U krijgt snel een vrijblijvende prijs op maat.</p>
+
+      <div class="contact-item">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <div><div class="label">Telefoon</div><a href="tel:+32470000000" class="val">+32 470 00 00 00</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <div><div class="label">E-mail</div><a href="mailto:info@vakwerkwuustwezel.be" class="val">info@vakwerkwuustwezel.be</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="label">Werkgebied</div><div class="val">Wuustwezel, Loenhout, Gooreind & omstreken</div></div>
+      </div>
+    </div>
+
+    <form onsubmit="event.preventDefault(); this.querySelector('.form-ok').style.display='block'; this.scrollIntoView({behavior:'smooth',block:'center'});">
+      <div class="form-ok">Bedankt! Uw aanvraag is genoteerd. We nemen snel contact met u op.</div>
+      <div class="field">
+        <label for="naam">Naam</label>
+        <input id="naam" type="text" required placeholder="Uw naam">
+      </div>
+      <div class="field">
+        <label for="tel">Telefoon of e-mail</label>
+        <input id="tel" type="text" required placeholder="Zodat we u kunnen bereiken">
+      </div>
+      <div class="field">
+        <label for="dienst">Welke dienst?</label>
+        <select id="dienst">
+          <option>Ramen wassen</option>
+          <option>Zonnepanelen reinigen</option>
+          <option>Dakgoten reinigen</option>
+          <option>Rolluiken & gevel</option>
+          <option>Meerdere / iets anders</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bericht">Uw bericht</label>
+        <textarea id="bericht" placeholder="Vertel kort wat u nodig heeft en waar u woont"></textarea>
+      </div>
+      <button type="submit">Verstuur aanvraag</button>
+      <p class="form-note">We reageren meestal binnen één werkdag.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="#faf7f0" stroke-width="1.6"/><path d="M12 4v16M4 12h16" stroke="#faf7f0" stroke-width="1.6"/></svg></span>
+          Vakwerk Wuustwezel
+        </div>
+        <p style="margin-top:14px;max-width:24em;font-size:.9rem;color:#bcc4ae">Reiniging en onderhoud voor uw woning in regio Wuustwezel. Vakkundig, betrouwbaar en netjes afgewerkt.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Diensten</h4>
+          <a href="#diensten">Ramen wassen</a>
+          <a href="#diensten">Zonnepanelen</a>
+          <a href="#diensten">Dakgoten</a>
+          <a href="#diensten">Rolluiken & gevel</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="tel:+32470000000">+32 470 00 00 00</a>
+          <a href="mailto:info@vakwerkwuustwezel.be">info@vakwerkwuustwezel.be</a>
+          <p>Wuustwezel, België</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Vakwerk Wuustwezel. Alle rechten voorbehouden.</span>
+      <span>BTW BE 0000.000.000</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
